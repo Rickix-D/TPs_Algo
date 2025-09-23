@@ -25,7 +25,7 @@ public class StackWithTwoQueues<E> {
      * without removing it from the stack
      */
     public boolean empty() {
-         return false;
+         return queue1.isEmpty();
     }
 
     /**
@@ -34,7 +34,10 @@ public class StackWithTwoQueues<E> {
      * @throws EmptyStackException if the stack is empty
      */
     public E peek() throws EmptyStackException {
-         return null;
+        if (queue1.isEmpty()) {
+            throw new EmptyStackException();
+        }
+        return queue1.peek();
     }
 
     /**
@@ -43,7 +46,10 @@ public class StackWithTwoQueues<E> {
      * @throws EmptyStackException if the stack is empty
      */
     public E pop() throws EmptyStackException {
-         return null;
+        if (queue1.isEmpty()) {
+            throw new EmptyStackException();
+        }
+        return queue1.poll();
     }
 
     /**
@@ -52,6 +58,16 @@ public class StackWithTwoQueues<E> {
      * @param item the item to add
      */
     public void push(E item) {
+        queue2.add(item);
+
+        while (!queue1.isEmpty()) {
+            queue2.add(queue1.poll());
+        }
+
+        Queue<E> temporaire = queue1;
+        queue1 = queue2;
+        queue2 = temporaire;
+
     }
 
 }
